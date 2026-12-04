@@ -10,7 +10,7 @@ import type { ProjectCategory } from '@/data/projects';
 import { ArrowUpRight, Compass, LayoutGrid, Sparkles } from 'lucide-react';
 import { AnimatePresence } from 'motion/react';
 
-export const CATEGORY_DISPLAY_MAP: Record<ProjectCategory, string> = {
+const CATEGORY_DISPLAY_MAP: Record<ProjectCategory, string> = {
   campaign: 'Performance Campaigns',
   technical: 'AI & Engineering',
   strategy: 'Marketing Strategy',
@@ -34,7 +34,7 @@ export const ProjectsSection: React.FC = () => {
           return !!success;
         }
       }
-    } catch (e) {}
+    } catch {}
     return false;
   });
 
@@ -52,7 +52,7 @@ export const ProjectsSection: React.FC = () => {
           if (success) return 'wheel';
         }
       }
-    } catch (e) {}
+    } catch {}
     return 'bento';
   });
 

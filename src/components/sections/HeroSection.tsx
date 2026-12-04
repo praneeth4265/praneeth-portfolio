@@ -33,7 +33,7 @@ export const HeroSection: React.FC = () => {
         (canvas.getContext('webgl') || canvas.getContext('experimental-webgl'))
       );
       setHasWebGL(support);
-    } catch (e) {
+    } catch {
       setHasWebGL(false);
     }
 

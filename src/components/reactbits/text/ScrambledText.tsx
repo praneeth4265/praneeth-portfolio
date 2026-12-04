@@ -25,11 +25,16 @@ export const ScrambledText: React.FC<ScrambledTextProps> = ({
   const reducedMotion = useReducedMotion();
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  // Latest callback without restarting the scramble when its identity changes.
+  const onCompleteRef = useRef(onComplete);
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+  });
 
   useEffect(() => {
     if (reducedMotion) {
       setDisplayText(text);
-      onComplete?.();
+      onCompleteRef.current?.();
       return;
     }
 
@@ -57,7 +62,7 @@ export const ScrambledText: React.FC<ScrambledTextProps> = ({
         if (currentIteration >= length) {
           if (intervalRef.current) clearInterval(intervalRef.current);
           setIsScrambling(false);
-          onComplete?.();
+          onCompleteRef.current?.();
         }
 
         currentIteration += 1.0; // Controls how fast characters resolve relative to scramble speed

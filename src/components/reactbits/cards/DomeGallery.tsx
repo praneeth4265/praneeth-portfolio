@@ -525,13 +525,19 @@ export const DomeGallery: React.FC<DomeGalleryProps> = ({
     });
   };
 
+  // Always point listeners at the latest `close` without re-subscribing every render.
+  const closeRef = useRef(close);
+  useEffect(() => {
+    closeRef.current = close;
+  });
+
   useEffect(() => {
     const scrim = scrimRef.current;
     if (!scrim) return;
-    const onClick = () => close();
+    const onClick = () => closeRef.current();
     scrim.addEventListener('click', onClick);
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') close();
+      if (e.key === 'Escape') closeRef.current();
     };
     window.addEventListener('keydown', onKey);
 
