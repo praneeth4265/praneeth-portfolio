@@ -51,5 +51,11 @@ See: .planning/PROJECT.md (updated 2026-07-10)
 
 *(None)*
 
+### Quick Tasks Completed
+
+| # | Description | Date | Commit | Directory |
+|---|-------------|------|--------|-----------|
+| 261204-gw6 | Fix oxlint warnings in src and ignore .agents | 2026-12-04 | 8dff49a | [261204-gw6-fix-oxlint-warnings-in-src-and-ignore-ag](./quick/261204-gw6-fix-oxlint-warnings-in-src-and-ignore-ag/) |
+
 ---
-*Last updated: 2026-07-10 after roadmap creation*
+Last activity: 2026-12-04 - Completed quick task 261204-gw6: Fix oxlint warnings in src and ignore .agents
