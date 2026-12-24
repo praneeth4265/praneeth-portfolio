@@ -9,8 +9,8 @@ export const AboutSection: React.FC = () => {
   const focusPhrases = [
     'Digital Marketing Strategist',
     'CS AI/ML Engineer',
-    'Neuromarketing Specialist',
-    'Growth Architect',
+    'CRO & Consumer Psychology',
+    'Growth & GTM Engineering',
   ];
 
   return (
@@ -37,7 +37,7 @@ export const AboutSection: React.FC = () => {
 
             <div className="text-base sm:text-lg md:text-xl text-[#2D2B4A] font-normal leading-relaxed">
               <p>
-                Most people pick a lane. I refused to. Finishing a B.E. in <strong className="text-[#09090F] font-bold">Computer Science (AI/ML)</strong> at CBIT while simultaneously completing a Postgraduate in <strong className="text-[#09090F] font-bold">Digital Marketing</strong> at Digital Nest — I don't just understand both worlds, I build in both simultaneously. Predictive pipelines that feed your ad targeting. Neuromarketing principles baked into the UX your customers never consciously notice. Revenue-engineered funnels that work because they're <em>designed</em>, not guessed.
+                Most people pick a lane. I refused to. A B.E. in <strong className="text-[#09090F] font-bold">Computer Science (AI/ML)</strong> from CBIT, then straight into a Post Graduate Program in <strong className="text-[#09090F] font-bold">Digital Marketing & Generative AI</strong> at Digital Nest. Now I build in both worlds: Meta and ChatGPT ad campaigns, landing pages shaped by behavioural psychology, tracking that proves what worked — and a Shopify store of my own to test it all on. Where I'm headed: Growth Technology and GTM Engineering, where data, AI, automation and strategy meet.
               </p>
             </div>
 
@@ -51,10 +51,10 @@ export const AboutSection: React.FC = () => {
                   Digital Nest School of Business
                 </h3>
                 <p className="text-sm font-semibold text-[#4F46E5] mb-3">
-                  Postgraduate Program in Digital Marketing ('26)
+                  PGP in Digital Marketing & Generative AI (2026 — Present)
                 </p>
                 <p className="text-xs sm:text-sm text-[#2D2B4A] leading-relaxed">
-                  A 21-module curriculum built around real brand briefs. Not theory — live campaigns, client data, and immediate consequences for every strategy that doesn't hold up.
+                  300+ hours built around real brand briefs. Meta Ads, GA4 and WordPress modules complete; e-commerce and advanced digital marketing in progress.
                 </p>
               </div>
 
@@ -66,10 +66,10 @@ export const AboutSection: React.FC = () => {
                   Chaitanya Bharathi Institute of Technology
                 </h3>
                 <p className="text-sm font-semibold text-[#1E1B4B] mb-3">
-                  B.E. Computer Science & Engineering ('26)
+                  B.E. CSE — AI & ML (2022 — 2026) · CGPA 7.7
                 </p>
                 <p className="text-xs sm:text-sm text-[#2D2B4A] leading-relaxed">
-                  Where the obsession with systems started. From AI diagnostic pipelines to full-stack web platforms — built to ship, not just to pass peer review.
+                  Where the obsession with systems started. The code side now powers the marketing side — from tracking setups to GrowthLab, a campaign simulator built in Next.js.
                 </p>
               </div>
             </div>
@@ -107,10 +107,10 @@ export const AboutSection: React.FC = () => {
               </div>
               <div className="flex-1">
                   <div className="text-[11px] font-bold text-[#6B6880] uppercase tracking-wider font-mono">
-                    Tools built. Results proven.
+                    On the record
                   </div>
                   <div className="text-base font-black text-[#09090F] mt-0.5">
-                    60+ Tools Mastered · 17 Capstone Projects
+                    6 Projects · 7 Certifications
                   </div>
               </div>
             </div>

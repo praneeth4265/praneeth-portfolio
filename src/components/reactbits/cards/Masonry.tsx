@@ -203,7 +203,7 @@ export const Masonry: React.FC<MasonryProps> = ({
                   <div className="mt-6 pt-4 border-t border-[#DDE0F0] flex items-center justify-between text-xs font-mono text-[#6B6880] relative z-10">
                     <span className="flex items-center gap-1.5">
                       <ShieldCheck size={14} className="text-[#4F46E5]" />
-                      <span>Verified Expertise</span>
+                      <span>Core Skill</span>
                     </span>
                     <span className="text-[#4F46E5] font-bold flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-all translate-x-2 group-hover:translate-x-0 duration-300">
                       <span>View Details</span>
@@ -261,10 +261,14 @@ export const Masonry: React.FC<MasonryProps> = ({
                   </span>
                   <div className="flex items-center gap-2">
                     <span className="text-sm text-[#6B6880] font-mono">CORE DISCIPLINE</span>
-                    <span className="text-[#DDE0F0]">●</span>
-                    <span className="text-sm font-black font-mono text-[#4F46E5]">
-                      {selectedItem.level || 94}% MASTERY
-                    </span>
+                    {selectedItem.level !== undefined && (
+                      <>
+                        <span className="text-[#DDE0F0]">●</span>
+                        <span className="text-sm font-black font-mono text-[#4F46E5]">
+                          {selectedItem.level}% MASTERY
+                        </span>
+                      </>
+                    )}
                   </div>
                 </div>
               </div>
@@ -274,21 +278,23 @@ export const Masonry: React.FC<MasonryProps> = ({
                 {selectedItem.title}
               </h2>
 
-              {/* Mastery Gauge Bar */}
-              <div className="mb-6">
-                <div className="flex justify-between text-xs font-mono text-[#6B6880] mb-2">
-                  <span>Proficiency Gauge</span>
-                  <span className="text-[#1E1B4B] font-bold">{selectedItem.level || 94}% Verified</span>
+              {/* Mastery Gauge Bar — only when a real score exists */}
+              {selectedItem.level !== undefined && (
+                <div className="mb-6">
+                  <div className="flex justify-between text-xs font-mono text-[#6B6880] mb-2">
+                    <span>Proficiency Gauge</span>
+                    <span className="text-[#1E1B4B] font-bold">{selectedItem.level}%</span>
+                  </div>
+                  <div className="w-full bg-[#F2F3FC] h-3 rounded-full overflow-hidden border border-[#DDE0F0]">
+                    <motion.div
+                      initial={{ width: 0 }}
+                      animate={{ width: `${selectedItem.level}%` }}
+                      transition={{ duration: 1, ease: 'easeOut', delay: 0.1 }}
+                      className="bg-gradient-to-r from-[#4F46E5] via-[#6D6AFF] to-[#A5B4FC] h-full rounded-full"
+                    />
+                  </div>
                 </div>
-                <div className="w-full bg-[#F2F3FC] h-3 rounded-full overflow-hidden border border-[#DDE0F0]">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    animate={{ width: `${selectedItem.level || 94}%` }}
-                    transition={{ duration: 1, ease: 'easeOut', delay: 0.1 }}
-                    className="bg-gradient-to-r from-[#4F46E5] via-[#6D6AFF] to-[#A5B4FC] h-full rounded-full"
-                  />
-                </div>
-              </div>
+              )}
 
               {/* Full Description */}
               <div className="space-y-4 text-sm sm:text-base text-[#2D2B4A] leading-relaxed font-sans mb-8 bg-[#F2F3FC] p-5 rounded-2xl border border-[#DDE0F0]">

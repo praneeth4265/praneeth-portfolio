@@ -10,32 +10,56 @@ export interface ExperienceItem {
 
 export const experienceData: ExperienceItem[] = [
   {
-    id: "exp-1",
-    role: "Digital Marketing Strategist & Apprentice (PGP)",
-    company: "Digital Nest School of Business",
-    period: "2026 — Present",
-    location: "Hyderabad, Telangana, India",
-    description: "Joined immediately after completing my Computer Science Engineering UG. Not just learning marketing — practicing it on real brands under real pressure. Every module is a live brief stress-tested against actual campaigns, live data, and client ROI.",
+    id: "exp-kifa",
+    role: "Founder — E-commerce & Growth",
+    company: "Kifa Homes (kifahome.store)",
+    period: "Ongoing",
+    location: "Hyderabad, India",
+    description: "My own D2C store, built and run end to end. Every merchandising call, every line of copy and every theme change is mine to make — and mine to measure.",
     achievements: [
-      "Built custom attribution pipelines in GA4 + BigQuery that revealed where budgets were quietly bleeding — and plugged them.",
-      "Redesigned landing page flows using Fitts's Law and cognitive load theory. The pages didn't just look better; they converted better.",
-      "Ran and scaled performance campaigns across Meta and Google that could justify every rupee spent with a data trail."
+      "Founded and launched a Shopify storefront with 27 products, 8 smart collections, 4 native product bundles and margin-conscious offers.",
+      "Applied behavioural psychology, mental models and persuasion frameworks to merchandising, copy and storefront design.",
+      "Directed AI-assisted development with Claude Code and the Shopify Admin GraphQL API for catalogue operations, metafield-driven product pages and custom theme iterations.",
+      "Laid growth foundations: product research, competitor analysis, unit-economics modelling, SEO and a phased GA4, GTM and Meta measurement roadmap."
     ]
   },
   {
-    id: "exp-2",
-    role: "AI/ML Engineer & Full Stack Developer (B.E. CSE)",
-    company: "Chaitanya Bharathi Institute of Technology (CBIT)",
-    period: "2022 — 2026",
-    location: "Hyderabad, Telangana, India",
-    description: "Where the obsession with systems started. Four years building things that actually run — not just pass peer review. From medical AI to transit optimization, the constraint was always the same: make it work in the real world.",
+    id: "exp-digitalnest",
+    role: "Post Graduate Program — Digital Marketing & Generative AI",
+    company: "Digital Nest",
+    period: "May 2026 — Present",
+    location: "Hyderabad, India",
+    description: "300+ hours of marketing practice on real brand briefs. Meta Ads, GA4 and WordPress modules are done; e-commerce and advanced digital marketing are in progress.",
     achievements: [
-      "Built a computer vision diagnostic system using ensemble deep learning (TensorFlow + PyTorch + OpenCV) that could flag bone fractures radiologists might miss — 94.8% accuracy, 42ms inference.",
-      "Designed a bus scheduling engine from scratch: live route APIs, JWT role-based access, zero downtime. Built to survive real institutional load.",
-      "Earned Oracle Cloud Infrastructure AI Foundations certification — not because it was required, but because cloud deployment was the next gap to close."
+      "Built full-funnel Meta Ads and CRO strategies for Drott Media (B2B) and Issac Luxe (healthcare) as practical projects.",
+      "Set up conversion tracking with GA4, GTM and Meta Pixel, and lead workflows through Zapier, Google Sheets and Zoho CRM.",
+      "Certified in Google Ads, Meta Ads, Conversion Rate Optimization and WordPress Web Designing."
+    ]
+  },
+  {
+    id: "exp-neuralnexus",
+    role: "Events Head",
+    company: "NeuralNexus Club, CBIT",
+    period: "Student Technical Club",
+    location: "Hyderabad, India",
+    description: "My first real marketing job, before I called it that: getting people to show up.",
+    achievements: [
+      "Led planning, promotion and execution of technical and AI-focused events.",
+      "Coordinated design, technical and operations teams, and managed student outreach.",
+      "Supported sponsor communication and partnerships."
+    ]
+  },
+  {
+    id: "exp-cbit",
+    role: "B.E. Computer Science Engineering — AI & ML",
+    company: "Chaitanya Bharathi Institute of Technology (CBIT)",
+    period: "Nov 2022 — May 2026",
+    location: "Hyderabad, India",
+    description: "Where the systems thinking started. Four years of code that now powers the marketing side — from tracking setups to the GrowthLab simulator.",
+    achievements: [
+      "Graduated with a CGPA of 7.7/10.",
+      "Built GrowthLab, a full-stack paid-social campaign simulator in Next.js, React, TypeScript and Prisma that models 13 marketing KPIs.",
+      "Oracle Cloud Infrastructure 2025 AI Foundations Associate; HackerRank Software Engineer Intern certification; Internshala Full Stack Web Development training."
     ]
   }
 ];
-
-
-

@@ -23,102 +23,102 @@ import {
   Brain,
   Layers,
   Flame,
-  Video,
   Layout,
   PenTool
 } from 'lucide-react';
 import { Masonry } from '@/components/reactbits/cards/Masonry';
 import type { MasonryItemDef } from '@/components/reactbits/cards/Masonry';
 
-// Curated high-impact Lucide icons for every discipline
+// Curated Lucide icons for every discipline
+const ICON = "w-5 h-5 sm:w-6 sm:h-6";
 const SKILL_ICON_MAP: Record<string, React.ReactNode> = {
-  "Full Stack Development (React, Next.js, Node, Tailwind)": <Terminal className="w-5 h-5 sm:w-6 sm:h-6" />,
-  "REST APIs & Backend Integration": <Database className="w-5 h-5 sm:w-6 sm:h-6" />,
-  "Programmatic SEO & Technical Site Audits": <Search className="w-5 h-5 sm:w-6 sm:h-6" />,
-  "Omnichannel Performance Ads (Google, Meta, LinkedIn)": <Target className="w-5 h-5 sm:w-6 sm:h-6" />,
-  "Conversion Rate Optimization (CRO & A/B Testing)": <TrendingUp className="w-5 h-5 sm:w-6 sm:h-6" />,
-  "Account-Based Marketing (ABM & B2B Lead Gen)": <Users className="w-5 h-5 sm:w-6 sm:h-6" />,
-  "E-Commerce Strategy (WooCommerce & Razorpay)": <ShoppingBag className="w-5 h-5 sm:w-6 sm:h-6" />,
-  "Marketing Automation (Zapier, Drip, WhatsApp Bots)": <Zap className="w-5 h-5 sm:w-6 sm:h-6" />,
-  "Neuromarketing & UX Buyer Journey Mapping": <Brain className="w-5 h-5 sm:w-6 sm:h-6" />,
-  "GA4 & BigQuery Multi-Touch Attribution": <BarChart3 className="w-5 h-5 sm:w-6 sm:h-6" />,
-  "Looker Studio & GTM Tag Automation": <Layers className="w-5 h-5 sm:w-6 sm:h-6" />,
-  "Google Search Console & SERP Indexing": <Globe className="w-5 h-5 sm:w-6 sm:h-6" />,
-  "Heatmaps & User Behavior Analytics (Hotjar)": <Flame className="w-5 h-5 sm:w-6 sm:h-6" />,
-  "AI-Driven Ad Creative & Video Generation": <Video className="w-5 h-5 sm:w-6 sm:h-6" />,
-  "Figma Prototyping & Visual Storytelling": <Layout className="w-5 h-5 sm:w-6 sm:h-6" />,
-  "Direct Response & Conversion Copywriting": <PenTool className="w-5 h-5 sm:w-6 sm:h-6" />,
-  "Micro-Animation & Fitts's Law UI Design": <Sparkles className="w-5 h-5 sm:w-6 sm:h-6" />
+  "Performance Marketing (Meta Ads & ChatGPT Ads)": <Target className={ICON} />,
+  "Campaign Planning & Funnel Strategy": <Layers className={ICON} />,
+  "Market Research & Competitor Analysis": <Search className={ICON} />,
+  "ICPs, Buyer Personas & Audience Segmentation": <Users className={ICON} />,
+  "Customer Acquisition Strategy": <Lightbulb className={ICON} />,
+  "Conversion Rate Optimization & Landing Pages": <TrendingUp className={ICON} />,
+  "Behavioural Psychology & Persuasion": <Brain className={ICON} />,
+  "Ad Copywriting & Creative Strategy": <PenTool className={ICON} />,
+  "GA4 & Conversion Event Tracking": <BarChart3 className={ICON} />,
+  "Google Tag Manager & Meta Pixel": <Zap className={ICON} />,
+  "Microsoft Clarity": <Flame className={ICON} />,
+  "Lead Automation (Zapier, Google Sheets, Zoho CRM)": <Database className={ICON} />,
+  "Shopify, Liquid & Admin GraphQL": <ShoppingBag className={ICON} />,
+  "WordPress & Landing Page Builds": <Layout className={ICON} />,
+  "React, Next.js, TypeScript & Node.js": <Terminal className={ICON} />,
+  "HTML, CSS & JavaScript": <Globe className={ICON} />,
+  "Python & SQL": <Cpu className={ICON} />
 };
 
-// Rich, human-like copy and dynamic sizing for our Masonry layout
+// Copy and Masonry sizing. Every claim points back to a resume project.
 const SKILL_DETAILS_MAP: Record<string, { description: string; size: 'normal' | 'large' | 'featured' }> = {
-  "Full Stack Development (React, Next.js, Node, Tailwind)": {
-    description: "Most marketers rely on sluggish page builders that bleed conversions. I build custom, blazing-fast web architectures from scratch using React 19, Next.js, and Node—achieving sub-second load times that keep visitors locked in.",
+  "Performance Marketing (Meta Ads & ChatGPT Ads)": {
+    description: "Objectives, audiences, budgets, placements and creatives — configured by hand. Meta Ads for Drott Media and Issac Luxe; a live ChatGPT Ads campaign for Credora.",
     size: 'featured'
   },
-  "Omnichannel Performance Ads (Google, Meta, LinkedIn)": {
-    description: "I don't just bid on keywords; I engineer high-intent ad funnels across Google, Meta, and LinkedIn that systematically lower CAC while scaling enterprise ROAS.",
+  "Behavioural Psychology & Persuasion": {
+    description: "Fogg Behavior Model and LIFT Model applied to real pages: value propositions, trust signals, CTA placement. The same frameworks drive merchandising and copy at Kifa Homes.",
     size: 'featured'
   },
-  "Neuromarketing & UX Buyer Journey Mapping": {
-    description: "Every pixel must answer a psychological objection. Using behavioral psychology and Fitts's Law, I structure layouts and user flows to effortlessly guide human decision-making toward the conversion goal.",
+  "Shopify, Liquid & Admin GraphQL": {
+    description: "Kifa Homes runs on it: 27 products, 8 smart collections, 4 native bundles, metafield-driven product pages and custom theme iterations built with Claude Code.",
     size: 'featured'
   },
-  "Micro-Animation & Fitts's Law UI Design": {
-    description: "Motion isn't decoration—it's cognitive feedback. I craft physics-based micro-interactions that trigger instant dopamine and reinforce user confidence at every touchpoint.",
+  "React, Next.js, TypeScript & Node.js": {
+    description: "The CS half of the toolkit. GrowthLab — a full-stack campaign simulator modelling 13 KPIs from CPM to ROAS — is built on Next.js, React, TypeScript and Prisma.",
     size: 'featured'
   },
-  "AI-Driven Ad Creative & Video Generation": {
-    description: "Leveraging cutting-edge AI video and generative workflows to rapidly prototype, iterate, and deploy hundreds of hyper-personalized ad variations per campaign.",
+  "Conversion Rate Optimization & Landing Pages": {
+    description: "Landing page audits and conversion-focused builds for Drott Media and Issac Luxe, with A/B testing concepts and funnel design baked in from the first draft.",
     size: 'large'
   },
-  "Programmatic SEO & Technical Site Audits": {
-    description: "Transforming raw data into tens of thousands of highly targeted landing pages, backed by rigorous technical SEO audits and schema architecture.",
+  "ICPs, Buyer Personas & Audience Segmentation": {
+    description: "Who the ad is for comes before what it says. ICPs and buyer personas built from market, competitor and audience research for B2B and healthcare brands.",
     size: 'large'
   },
-  "Conversion Rate Optimization (CRO & A/B Testing)": {
-    description: "Rigorous statistical experimentation. I deploy continuous A/B and multivariate tests to isolate exact friction points and compound your bottom-line revenue.",
+  "GA4 & Conversion Event Tracking": {
+    description: "Conversion events defined before a rupee is spent, so every campaign has a data trail. Set up across the Drott Media and Issac Luxe projects.",
     size: 'large'
   },
-  "GA4 & BigQuery Multi-Touch Attribution": {
-    description: "No guesswork. I construct custom SQL pipelines in BigQuery linked to GA4 to track multi-touch attribution models across complex, long-cycle B2B journeys.",
+  "Campaign Planning & Funnel Strategy": {
+    description: "Full-funnel plans that map awareness, consideration and conversion to the right objective, audience and budget at each stage.",
     size: 'large'
   },
-  "E-Commerce Strategy (WooCommerce & Razorpay)": {
-    description: "End-to-end checkout optimization, automated abandoned cart sequences, and custom payment gateway integrations designed to maximize average order value.",
+  "Market Research & Competitor Analysis": {
+    description: "Evidence-based research into customer motivations, pain points and competitor gaps — the starting point of every project, from CareYogis to Kifa Homes.",
     size: 'large'
   },
-  "Direct Response & Conversion Copywriting": {
-    description: "Words that compel action. I write hypnotic, objection-shattering sales copy and email sequences tested against live audience behavior.",
-    size: 'large'
-  },
-  "Figma Prototyping & Visual Storytelling": {
-    description: "High-fidelity interactive design systems and design tokens built for seamless developer handoff and pixel-perfect visual brand authority.",
-    size: 'large'
-  },
-  "Heatmaps & User Behavior Analytics (Hotjar)": {
-    description: "Deep qualitative analysis of rage clicks, scroll depth, and session recordings to uncover hidden usability leaks before scaling ad spend.",
+  "Ad Copywriting & Creative Strategy": {
+    description: "Persuasive ad copy and creative direction written against a persona, not a template.",
     size: 'normal'
   },
-  "REST APIs & Backend Integration": {
-    description: "Custom webhooks, CRM syncs, and REST API integrations connecting front-end experiences directly to backend analytics and sales engines.",
+  "Customer Acquisition Strategy": {
+    description: "Turning research into a plan for where customers come from and what it costs to get them.",
     size: 'normal'
   },
-  "Account-Based Marketing (ABM & B2B Lead Gen)": {
-    description: "Hyper-targeted B2B campaigns tailored specifically to key decision-makers across high-ticket enterprise accounts.",
+  "Google Tag Manager & Meta Pixel": {
+    description: "Tag setups that send clean conversion data to both GA4 and Meta.",
     size: 'normal'
   },
-  "Marketing Automation (Zapier, Drip, WhatsApp Bots)": {
-    description: "Automating lead nurturing pipelines, instant WhatsApp follow-ups, and complex CRM routing to close deals 24/7 on autopilot.",
+  "Microsoft Clarity": {
+    description: "Heatmaps and session recordings to see where visitors hesitate before changing a page.",
     size: 'normal'
   },
-  "Looker Studio & GTM Tag Automation": {
-    description: "Custom real-time executive dashboards and event tracking automation ensuring zero data loss across marketing funnels.",
+  "Lead Automation (Zapier, Google Sheets, Zoho CRM)": {
+    description: "Lead-capture workflows with pipeline stages and qualification criteria, so sales sees every lead the moment it lands.",
     size: 'normal'
   },
-  "Google Search Console & SERP Indexing": {
-    description: "Advanced indexation recovery, Core Web Vitals optimization, and algorithmic penalty protection for high-traffic domains.",
+  "WordPress & Landing Page Builds": {
+    description: "WordPress and Divi landing pages built and tracked end to end. Certified in WordPress Web Designing.",
+    size: 'normal'
+  },
+  "HTML, CSS & JavaScript": {
+    description: "Custom landing page code when a page builder isn't enough — used on the Issac Luxe pages.",
+    size: 'normal'
+  },
+  "Python & SQL": {
+    description: "The data side of the CS degree, for when a spreadsheet stops being enough.",
     size: 'normal'
   }
 };
@@ -272,25 +272,29 @@ export const SkillsSection: React.FC = () => {
                       {skill.name}
                     </h3>
                   </div>
-                  <span className="text-sm font-black font-mono text-[#4F46E5]">
-                    {skill.level}%
-                  </span>
+                  {skill.level !== undefined && (
+                    <span className="text-sm font-black font-mono text-[#4F46E5]">
+                      {skill.level}%
+                    </span>
+                  )}
                 </div>
 
-                {/* Progress Bar */}
-                <div className="w-full h-2 rounded-full bg-[#F2F3FC] overflow-hidden">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${skill.level}%` }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8, ease: 'easeOut', delay: idx * 0.04 }}
-                    className={`h-full rounded-full ${
-                      skill.highlighted
-                        ? 'bg-[#4F46E5]'
-                        : 'bg-[#1E1B4B]'
-                    }`}
-                  />
-                </div>
+                {/* Progress Bar — only when a real score exists */}
+                {skill.level !== undefined && (
+                  <div className="w-full h-2 rounded-full bg-[#F2F3FC] overflow-hidden">
+                    <motion.div
+                      initial={{ width: 0 }}
+                      whileInView={{ width: `${skill.level}%` }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.8, ease: 'easeOut', delay: idx * 0.04 }}
+                      className={`h-full rounded-full ${
+                        skill.highlighted
+                          ? 'bg-[#4F46E5]'
+                          : 'bg-[#1E1B4B]'
+                      }`}
+                    />
+                  </div>
+                )}
               </motion.div>
             ))}
           </motion.div>
