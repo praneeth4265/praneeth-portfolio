@@ -58,6 +58,7 @@ See: .planning/PROJECT.md (updated 2026-07-10)
 | 261204-gw6 | Fix oxlint warnings in src and ignore .agents | 2026-12-04 | 8dff49a | [261204-gw6-fix-oxlint-warnings-in-src-and-ignore-ag](./quick/261204-gw6-fix-oxlint-warnings-in-src-and-ignore-ag/) |
 | 261204-h01 | Update projects to match resume | 2026-12-04 | 0ad4bd7 | [261204-h01-update-projects-to-match-resume](./quick/261204-h01-update-projects-to-match-resume/) |
 | 261204-h3v | Match project copy to original site voice | 2026-12-04 | c4345b7 | [261204-h3v-match-project-copy-to-original-site-voic](./quick/261204-h3v-match-project-copy-to-original-site-voic/) |
+| 261224-gd6 | Align experience, skills and about with resume | 2026-12-24 | 412fb71 | [261224-gd6-align-experience-skills-and-about-conten](./quick/261224-gd6-align-experience-skills-and-about-conten/) |
 
 ---
-Last activity: 2026-12-04 - Completed quick task 261204-h3v: Match project copy to original site voice
+Last activity: 2026-12-24 - Completed quick task 261224-gd6: Align experience, skills and about with resume
