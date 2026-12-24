@@ -1,0 +1,72 @@
+/* SilhouetteHero — pre-roll states. The intro timeline (useAnimate) animates each of
+   these to its final value; once settled the defaults (final state) apply. */
+
+.sh-root[data-state='waiting'] .sh-guide-h,
+.sh-root[data-state='intro'] .sh-guide-h { transform: scaleX(0); }
+.sh-root[data-state='waiting'] .sh-guide-v,
+.sh-root[data-state='intro'] .sh-guide-v { transform: scaleY(0); }
+
+.sh-root[data-state='waiting'] .sh-cursor,
+.sh-root[data-state='intro'] .sh-cursor,
+.sh-root[data-state='waiting'] .sh-hello-char,
+.sh-root[data-state='intro'] .sh-hello-char,
+.sh-root[data-state='waiting'] .sh-hello-dot,
+.sh-root[data-state='intro'] .sh-hello-dot,
+.sh-root[data-state='waiting'] .sh-select-dims,
+.sh-root[data-state='intro'] .sh-select-dims,
+.sh-root[data-state='waiting'] .sh-trace,
+.sh-root[data-state='intro'] .sh-trace,
+.sh-root[data-state='waiting'] .sh-name-sharp,
+.sh-root[data-state='intro'] .sh-name-sharp,
+.sh-root[data-state='waiting'] .sh-name-blur,
+.sh-root[data-state='intro'] .sh-name-blur,
+.sh-root[data-state='waiting'] .sh-name-dot,
+.sh-root[data-state='intro'] .sh-name-dot,
+.sh-root[data-state='waiting'] .sh-meta,
+.sh-root[data-state='intro'] .sh-meta { opacity: 0; }
+
+.sh-root[data-state='waiting'] .sh-drag,
+.sh-root[data-state='intro'] .sh-drag { transform: translate(-100%, -100%); }
+.sh-root[data-state='waiting'] .sh-select,
+.sh-root[data-state='intro'] .sh-select { clip-path: inset(0% 100% 100% 0%); }
+.sh-root[data-state='waiting'] .sh-fill,
+.sh-root[data-state='intro'] .sh-fill { clip-path: inset(100% 0% 0% 0%); }
+.sh-root[data-state='waiting'] .sh-im,
+.sh-root[data-state='intro'] .sh-im { transform: translateY(110%); }
+.sh-root[data-state='waiting'] .sh-name-whip,
+.sh-root[data-state='intro'] .sh-name-whip { transform: translateX(-75vw); }
+
+.sh-root[data-state='settled'] .sh-guides { opacity: 0.45; }
+
+/* Name selection frame — shown by the collaborator cursor, or on hover (mouse only). */
+.sh-frame { opacity: 0; transition: opacity 150ms ease; }
+.sh-name-hit[data-selected='true'] .sh-frame { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .sh-root[data-state='settled'] .sh-name-hit:hover .sh-frame { opacity: 1; }
+}
+
+/* Scroll cue: the indigo dot travels down the line. */
+@keyframes sh-scroll-dot {
+  0% { transform: translate(-50%, -8px); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translate(-50%, 32px); opacity: 0; }
+}
+.sh-scroll-dot { animation: sh-scroll-dot 1.8s cubic-bezier(0.77, 0, 0.175, 1) infinite; }
+
+/* Reduced motion: no movement, just a short fade into the final state. */
+@keyframes sh-fade-in { from { opacity: 0; } to { opacity: 1; } }
+.sh-root[data-reduce='true'] .sh-fade { animation: sh-fade-in 300ms ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .sh-scroll-dot { animation: none; transform: translate(-50%, 12px); }
+}
+
+/* Buttons: press feedback for everyone, hover motion for fine pointers only. */
+.sh-btn {
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 200ms ease;
+}
+.sh-btn:active { transform: scale(0.97); }
+.sh-btn-icon { transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+@media (hover: hover) and (pointer: fine) {
+  .sh-btn:hover .sh-btn-icon { transform: translate(2px, 2px); }
+}

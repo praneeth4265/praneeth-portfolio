@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { HeroSection } from '@/components/sections/HeroSection';
+import { SilhouetteHero } from '@/components/sections/hero/SilhouetteHero';
 import { AboutSection } from '@/components/sections/AboutSection';
 import { ProjectsSection } from '@/components/sections/ProjectsSection';
 import { SkillsSection } from '@/components/sections/SkillsSection';
@@ -43,7 +43,7 @@ export const HomePage: React.FC = () => {
   return (
     <main className="w-full relative overflow-x-hidden">
       {/* 1. Hero Section */}
-      <HeroSection />
+      <SilhouetteHero />
 
       {/* 2. About Section */}
       <AboutSection />
