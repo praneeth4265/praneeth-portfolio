@@ -61,6 +61,7 @@ See: .planning/PROJECT.md (updated 2026-07-10)
 | 261224-gd6 | Align experience, skills and about with resume | 2026-12-24 | 412fb71 | [261224-gd6-align-experience-skills-and-about-conten](./quick/261224-gd6-align-experience-skills-and-about-conten/) |
 | 261224-gv7 | Silhouette hero with cinematic intro | 2026-12-24 | 5ffc23c | [261224-gv7-silhouette-hero-with-cinematic-intro](./quick/261224-gv7-silhouette-hero-with-cinematic-intro/) |
 | 261225-biy | Cinematic rebuild: story, process, skills, certs, work, store | 2026-12-25 | 62a394c | [261225-biy-cinematic-rebuild-story-process-skills-c](./quick/261225-biy-cinematic-rebuild-story-process-skills-c/) |
+| 261225-en4 | Canvas sections, human skill panels, plain footer | 2026-12-25 | dd77e61 | [261225-en4-canvas-sections-human-skill-panels-foote](./quick/261225-en4-canvas-sections-human-skill-panels-foote/) |
 
 ---
-Last activity: 2026-12-24 - Completed quick task 261224-gv7: Silhouette hero with cinematic intro
+Last activity: 2026-12-25 - Completed quick task 261225-en4: Canvas sections, human skill panels, plain footer
