@@ -34,16 +34,17 @@
 }
 
 :root {
-  /* Clay: the avatar that peeks over the footer, in plasticine tones. */
-  --color-clay-skin: oklch(63% 0.085 52);
-  --color-clay-iris: oklch(32% 0.05 50);
-  --color-clay-shirt: oklch(36% 0.045 40);
-  --color-clay-teeth: oklch(97% 0.008 90);
-  --color-clay-hair: oklch(27% 0.03 42);
-  --color-clay-ink: oklch(19% 0.02 30);
-  --color-clay-mouth: oklch(44% 0.12 22);
-  --color-clay-white: oklch(96% 0.012 85);
-  --color-clay-cheek: oklch(66% 0.11 30);
+  /* Process: a two-light neon-noir grade. The indigo key is the desk, where the work is built;
+     the sodium practical is the street, where customers meet it. The light changes once, when the
+     work ships, and comes back for the next round. Every step clears 6:1 on the stage. */
+  --color-light-key: oklch(70% 0.16 277);
+  --color-light-practical: oklch(80% 0.135 70);
+  --color-step-1: oklch(66% 0.12 264); /* research: moonlit, before the lamp goes on */
+  --color-step-2: var(--color-light-key); /* position */
+  --color-step-3: oklch(76% 0.13 281); /* build: the lamp, brighter */
+  --color-step-4: var(--color-light-practical); /* launch: out the door */
+  --color-step-5: oklch(84% 0.085 78); /* measure: the same light, settled */
+  --color-step-6: var(--color-light-key); /* repeat: back at the desk */
   /* The work grade: one indigo light for every project. The bright one rings the frame and marks
      the accent; the deep one is the stage floor. */
   --color-grade-work: oklch(70% 0.16 277);

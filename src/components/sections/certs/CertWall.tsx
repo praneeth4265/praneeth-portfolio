@@ -26,12 +26,12 @@ export const CertWall: React.FC = () => (
     <div className="relative mx-auto max-w-[var(--container)] px-[var(--gutter)]">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="min-w-0">
-          <p className="font-mono text-[13px] text-accent">the paperwork</p>
+          <p className="font-mono text-[13px] text-accent">the receipts</p>
           <h2
             id="certs-title"
             className="mt-1 min-w-0 max-w-[18ch] text-[clamp(2rem,4.4vw,4rem)] font-black leading-[0.98] tracking-[-0.045em] [overflow-wrap:break-word]"
           >
-            Seven certificates, for whoever asks for paperwork<span className="text-accent">.</span>
+            Seven certificates, marketing first<span className="text-accent">.</span>
           </h2>
         </div>
         <ul className="flex gap-5 text-[14px] text-body" aria-hidden="true">

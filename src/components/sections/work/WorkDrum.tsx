@@ -1,5 +1,6 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { CanvasBackdrop } from '../CanvasBackdrop';
 import { workFrames } from './work-model';
 import { tokenHex } from '@/lib/css-color';
 import { createDrumState, deltaToFront, drumStep } from './drum-math';
@@ -28,8 +29,9 @@ export const WorkDrum: React.FC = () => {
   const gradeId = 'work';
   // Each frame plays under its own light; the stage, the ring and the accent follow it.
   const gradeVars = {
-    '--grade': `var(--color-grade-${gradeId})`,
-    '--grade-deep': `var(--color-grade-${gradeId}-deep)`,
+    '--grade': 'var(--color-accent)',
+    // The stage is the hero's canvas; the light that grades it is the deeper on-paper indigo
+    '--grade-deep': 'var(--color-paper)',
   } as React.CSSProperties;
   const running = useInView(sectionRef, { margin: '200px 0px' });
   const frame = workFrames[active];
@@ -133,13 +135,14 @@ export const WorkDrum: React.FC = () => {
       id="work"
       ref={sectionRef}
       aria-labelledby="work-title"
-      className="relative text-on-stage"
+      className="canvas-act relative text-on-stage"
       style={{ height: reduce ? 'auto' : '360svh' }}
     >
       <motion.div
-        className={reduce ? 'work-stage relative' : 'work-stage sticky top-0 h-[100svh] overflow-hidden'}
+        className={reduce ? 'work-stage relative isolate' : 'work-stage sticky top-0 isolate h-[100svh] overflow-hidden'}
         style={{ ...gradeVars, ...(reduce ? null : { clipPath: reveal }) }}
       >
+        <CanvasBackdrop />
         {/* The drum */}
         {!reduce && (
           <div
@@ -157,7 +160,7 @@ export const WorkDrum: React.FC = () => {
                 state={state}
                 onActive={(panel) => setActive(panel % COUNT)}
                 ringColor={tokenHex(`--color-grade-${gradeId}`)}
-                backColor={tokenHex(`--color-grade-${gradeId}-deep`)}
+                backColor={tokenHex("--color-rule")}
                 onPick={pickPanel}
               />
             </Suspense>

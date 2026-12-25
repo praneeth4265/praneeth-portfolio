@@ -1,13 +1,11 @@
-import React, { Suspense, lazy, useRef, useState } from 'react';
-import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import React, { useRef, useState } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { siteConfig } from '@/data/site-config';
 
 /**
  * The ending: the file closes back to the canvas. The name is set at the full width of the
  * page and rises into place; the email is the one action.
  */
-
-const ClayPeek = lazy(() => import('./ClayPeek'));
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 const FIRST = 'Praneeth';
@@ -18,8 +16,6 @@ export const Ending: React.FC = () => {
   const [copied, setCopied] = useState(false);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] });
   const nameY = useTransform(scrollYProgress, [0, 1], ['18%', '0%']);
-  const near = useInView(ref, { once: true, margin: '0px 0px 800px 0px' });
-  const peek = useInView(ref, { amount: 0.12 });
 
   const copy = async () => {
     try {
@@ -35,27 +31,15 @@ export const Ending: React.FC = () => {
 
   return (
     <footer id="contact" ref={ref} aria-labelledby="contact-title" className="relative overflow-x-clip bg-stage text-on-stage">
-      {/* A clay me, peeking over the top edge of the footer */}
-      {near && (
-        <div
-          className="absolute right-[5%] top-0 z-10 aspect-[1.1] h-[clamp(10rem,19vw,17rem)] -translate-y-[87.5%] cursor-pointer"
-          data-cursor="boop"
-          aria-hidden="true"
-        >
-          <Suspense fallback={null}>
-            <ClayPeek visible={peek} still={!!reduce} />
-          </Suspense>
-        </div>
-      )}
       <div className="mx-auto max-w-[var(--container)] px-[var(--gutter)] pt-[clamp(5rem,16svh,11rem)]">
         <h2
           id="contact-title"
-          className="min-w-0 max-w-[16ch] text-[clamp(2rem,4.4vw,4rem)] font-black leading-[0.98] tracking-[-0.045em] [overflow-wrap:break-word]"
+          className="min-w-0 max-w-[18ch] text-[clamp(2rem,4.4vw,4rem)] font-black leading-[0.98] tracking-[-0.045em] [overflow-wrap:break-word]"
         >
-          Have a funnel that leaks<span className="text-accent-on-stage">?</span>
+          Got a problem that&apos;s half code, half customer<span className="text-accent-on-stage">?</span>
         </h2>
-        <p className="mt-4 max-w-[34ch] text-[clamp(1rem,1.4vw,1.15rem)] leading-snug text-on-stage-muted">
-          With great funnels comes great conversion. Bring me yours; I&apos;ll find the hole before your budget does.
+        <p className="mt-4 max-w-[40ch] text-balance text-[clamp(1rem,1.4vw,1.15rem)] leading-snug text-on-stage-muted">
+          Theory of constraints: a system only moves as fast as its bottleneck. Most growth stalls in the seam between the build and the pitch. I work both sides of it.
         </p>
 
         <div className="mt-10 flex flex-wrap items-center gap-3">

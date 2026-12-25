@@ -52,7 +52,7 @@ const fragment = /* glsl */ `
 
   void main() {
     if (!gl_FrontFacing) {
-      // The back of a frame: dark, with a hairline edge so it reads as an object, not a hole.
+      // The back of a frame: the stage tone, with a hairline edge so it reads as an object, not a hole.
       vec2 e = abs(vUv - 0.5) * 2.0;
       float edge = step(0.992, e.x) + step(0.985, e.y);
       gl_FragColor = vec4(mix(uBack, uRing * 0.35, clamp(edge, 0.0, 1.0)), 1.0);

@@ -94,7 +94,7 @@ export const ProductScroll: React.FC = () => {
               id="store-title"
               className="mt-1 min-w-0 text-[clamp(2rem,4.4vw,4rem)] font-black leading-[0.98] tracking-[-0.045em] [overflow-wrap:break-word]"
             >
-              I built a whole store just to test a theory<span className="text-accent">.</span>
+              I built a whole store to test a persuasion theory<span className="text-accent">.</span>
             </h2>
             <a
               href="https://kifahome.store"

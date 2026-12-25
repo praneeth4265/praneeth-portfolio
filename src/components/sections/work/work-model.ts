@@ -30,7 +30,7 @@ export const workFrames: WorkFrame[] = projectsData.map((p) => {
     role,
     kind: KIND[p.category],
     line: p.tagline,
-    // Compressed stills; replace public/images/work/<id>.webp with real project shots.
+    // Screenshots of the real deliverables (landing pages, the GrowthLab app, the CareYogi plan), 1600x1000 WebP.
     image: `/images/work/${p.id}.webp`,
     metrics: p.metrics.slice(0, 3),
     tools: p.techStack.slice(0, 4),

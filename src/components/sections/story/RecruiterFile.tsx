@@ -3,8 +3,8 @@ import { motion, useMotionValueEvent, useReducedMotion, useScroll } from 'motion
 import { scrollToId } from '@/lib/smooth-scroll';
 
 /**
- * The story, told the way a recruiter reads it: who is he, where did he study, and what does
- * he want next. Certifications have their own section after skills. Two parts, from the reference reels:
+ * The story, told for someone skimming: who is he, where did he study, and what does he want
+ * next. Certifications have their own section after skills. Two parts, from the reference reels:
  *  1. The file: a tilted polaroid with hand-drawn notes pointing at the facts (Neev's arrows).
  *  2. The route: a dotted flight path down the page (Aswin's timeline). The indigo dot, the
  *     site's travelling motif, flies along it as you scroll and lights each dated stop.
@@ -27,7 +27,7 @@ const NOTES: Note[] = [
   { label: 'the engineer', fact: 'B.E. in CSE, AI and ML, CBIT. 7.7 CGPA', side: 'left', top: '8%' },
   { label: 'the marketer', fact: 'PGP in Digital Marketing and GenAI, Digital Nest, 300+ hours', side: 'right', top: '14%' },
   { label: 'home base', fact: 'Hyderabad, India', side: 'left', top: '66%', low: true },
-  { label: 'looking for', fact: 'Growth, performance marketing and GTM engineering roles', side: 'right', top: '64%', low: true },
+  { label: 'open to', fact: 'Growth, performance marketing and GTM engineering work', side: 'right', top: '64%', low: true },
 ];
 
 interface Stop {
@@ -42,7 +42,7 @@ const STOPS: Stop[] = [
   {
     when: 'May 2019 to Jun 2021',
     title: 'Sri Gayatri Junior College',
-    detail: 'Class XII. Set the bar early, then spent the next five years climbing over it.',
+    detail: 'Class XII. Where doing the homework first became a habit.',
     stat: '96%',
     line: 'eng',
   },
@@ -89,7 +89,7 @@ const File: React.FC = () => {
   return (
     <div className="relative mx-auto max-w-[var(--container)] px-[var(--gutter)] pb-[clamp(3rem,8svh,6rem)] pt-[clamp(6rem,16svh,10rem)]">
       <div className="text-center">
-        <p className="font-mono text-[13px] text-accent">for the recruiter in a hurry</p>
+        <p className="font-mono text-[13px] text-accent">skimming? start here</p>
         <h2
           id="story-title"
           className="mx-auto mt-1 min-w-0 max-w-[16ch] text-[clamp(2.4rem,6vw,5.5rem)] font-black leading-[0.95] tracking-[-0.05em] [overflow-wrap:break-word]"
@@ -97,7 +97,7 @@ const File: React.FC = () => {
           Who is Praneeth<span className="text-accent">?</span>
         </h2>
         <p className="mx-auto mt-4 max-w-[38ch] text-[clamp(1rem,1.4vw,1.15rem)] leading-snug text-body">
-          Short version: engineer by degree, marketer by choice, nerd by default.
+          Short version: nerd by default, marketer by choice.
         </p>
       </div>
 

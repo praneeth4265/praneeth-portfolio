@@ -6,6 +6,7 @@ import {
   useScroll,
   useTransform,
 } from "motion/react";
+import { CanvasBackdrop } from "../CanvasBackdrop";
 
 /**
  * How I work, after the "How I work" pills in the reference reels: the steps sit on one wavy
@@ -16,6 +17,23 @@ import {
  */
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
+
+/** Each step's light, from the two-light grade in tokens.css. */
+const stepColor = (i: number) => `var(--color-step-${Math.max(0, i) + 1})`;
+/** The section plays on the hero's paper canvas, where the stage lights would read as a stain: only a trace of each stays */
+const ON_PAPER = 0.3;
+/** How strongly the key and the practical fall on the stage at each step. */
+const LIGHTS: [key: number, practical: number][] = [
+  [0.12, 0],
+  [0.2, 0],
+  [0.22, 0.03],
+  [0.07, 0.24],
+  [0.05, 0.17],
+  [0.18, 0.06],
+];
+/** A scene re-points the accent at its step's light, so its artifact, pill and label follow. */
+const stepAccent = (i: number) =>
+  ({ "--color-accent-on-stage": stepColor(i) }) as React.CSSProperties;
 
 interface Step {
   name: string;
@@ -431,7 +449,10 @@ const Loop: React.FC<{ on: boolean }> = ({ on }) => {
         }
         aria-hidden="true"
       >
-        <span className="absolute left-1/2 top-[11.7%] h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-on-stage shadow-[0_0_0_8px_color-mix(in_oklch,var(--color-accent-on-stage)_22%,transparent)]" />
+        <span
+          className="absolute left-1/2 top-[11.7%] h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-on-stage shadow-[0_0_0_8px_color-mix(in_oklch,var(--color-accent-on-stage)_22%,transparent)] transition-[background-color,box-shadow] duration-300"
+          style={stepAccent(run ? lit : 0)}
+        />
       </motion.div>
       <svg
         viewBox="0 0 240 240"
@@ -452,7 +473,8 @@ const Loop: React.FC<{ on: boolean }> = ({ on }) => {
                 width="70"
                 height="24"
                 rx="12"
-                className={`transition-[fill] duration-300 ${hot ? "fill-accent-on-stage" : "fill-stage stroke-stage-rule"}`}
+                className={`transition-[fill] duration-300 ${hot ? "" : "fill-stage stroke-stage-rule"}`}
+                style={hot ? { fill: stepColor(i) } : undefined}
               />
               <text
                 y="4"
@@ -507,7 +529,7 @@ const STEPS: Step[] = [
   {
     name: "Measure",
     model: "trust, but verify",
-    head: "Count everything. Trust nothing.",
+    head: "Count everything. Trust only the count.",
     line: "GA4, GTM and the Pixel log every step; Zapier hands each lead to the CRM before it cools.",
     Artifact: Events,
   },
@@ -627,11 +649,25 @@ const Sideways: React.FC = () => {
       id="process"
       ref={ref}
       aria-labelledby="process-title"
-      className="relative bg-stage text-on-stage"
+      className="canvas-act relative bg-paper text-on-stage"
       style={{ height: h + travel * 1.08 }}
     >
       <StepsText />
       <div className="sticky top-0 h-[100svh] overflow-hidden">
+        <CanvasBackdrop />
+        {/* Two lights on the stage: the indigo key from the upper left, the sodium practical from
+            the lower right. Each step sets how much of each falls, so the grade turns warm only
+            when the work goes out the door. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-[22%] top-[18%] h-[78vmin] w-[78vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--color-light-key)] blur-[120px] transition-opacity duration-700"
+          style={{ opacity: active < 0 ? 0 : LIGHTS[active][0] * ON_PAPER }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-[80%] top-[78%] h-[70vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--color-light-practical)] blur-[120px] transition-opacity duration-700"
+          style={{ opacity: active < 0 ? 0 : LIGHTS[active][1] * ON_PAPER }}
+        />
         <motion.div
           className="absolute left-0 top-0 h-full"
           style={{ width: trackW, x }}
@@ -644,6 +680,16 @@ const Sideways: React.FC = () => {
             aria-hidden="true"
           >
             <defs>
+              {/* The line behind the dot takes each step's light, blending at the hand-offs */}
+              <linearGradient id="process-road" gradientUnits="userSpaceOnUse" x1={0} x2={trackW} y1={0} y2={0}>
+                {STEPS.flatMap((_, i) => {
+                  const a = introW + i * sceneW;
+                  return [
+                    <stop key={`${i}a`} offset={Math.max(0, (a + (i ? sceneW * 0.12 : -introW)) / trackW)} style={{ stopColor: stepColor(i) }} />,
+                    <stop key={`${i}b`} offset={Math.min(1, (a + sceneW * 0.88) / trackW)} style={{ stopColor: stepColor(i) }} />,
+                  ];
+                })}
+              </linearGradient>
               <clipPath id="process-flown">
                 <motion.rect x={0} y={0} height={h} width={dotX} />
               </clipPath>
@@ -657,23 +703,17 @@ const Sideways: React.FC = () => {
             />
             <path
               d={d}
-              className="fill-none stroke-accent-on-stage"
+              className="fill-none"
+              stroke="url(#process-road)"
               strokeWidth={3}
               strokeLinecap="round"
               clipPath="url(#process-flown)"
             />
-            <motion.circle
-              cx={dotX}
-              cy={dotY}
-              r={22}
-              className="fill-accent-on-stage/15"
-            />
-            <motion.circle
-              cx={dotX}
-              cy={dotY}
-              r={8}
-              className="fill-accent-on-stage"
-            />
+            {/* The dot takes the light of the step it is on; the circles inherit the fill */}
+            <g className="transition-[fill] duration-500" style={{ fill: stepColor(active) }}>
+              <motion.circle cx={dotX} cy={dotY} r={22} fillOpacity={0.18} />
+              <motion.circle cx={dotX} cy={dotY} r={8} />
+            </g>
           </svg>
 
           {/* The opening */}
@@ -693,13 +733,15 @@ const Sideways: React.FC = () => {
               <div
                 key={s.name}
                 className="absolute top-0 h-full"
-                style={{ left: cx - sceneW / 2, width: sceneW }}
+                style={{ left: cx - sceneW / 2, width: sceneW, ...stepAccent(i) }}
                 aria-hidden="true"
               >
                 {/* The step number, huge and faint, behind the scene */}
                 <span
-                  className="pointer-events-none absolute left-1/2 -translate-x-1/2 select-none font-black leading-none tracking-[-0.08em] text-stage-2"
+                  className="pointer-events-none absolute left-1/2 -translate-x-1/2 select-none font-black leading-none tracking-[-0.08em]"
                   style={{
+                    color: `color-mix(in oklab, ${stepColor(i)} ${now ? 14 : 6}%, var(--color-stage))`,
+                    transition: "color 700ms var(--ease-out)",
                     top: phone ? "16svh" : "8svh",
                     fontSize: phone ? "48vw" : "min(30vw, 26rem)",
                   }}
@@ -774,14 +816,15 @@ const Stacked: React.FC = () => (
   <section
     id="process"
     aria-labelledby="process-title"
-    className="relative bg-stage py-24 text-on-stage"
+    className="canvas-act relative bg-paper py-24 text-on-stage"
   >
+    <CanvasBackdrop />
     <div className="mx-auto max-w-[var(--container)] px-[var(--gutter)]">
       <Heading />
       <ol className="mt-14 grid grid-cols-1 gap-14 md:grid-cols-2">
         {STEPS.map((s, i) => (
-          <li key={s.name} className="flex flex-col gap-5">
-            <span className="flex w-fit items-center gap-2 rounded-full bg-on-stage px-4 py-2 text-[15px] font-bold text-stage">
+          <li key={s.name} className="flex flex-col gap-5" style={stepAccent(i)}>
+            <span className="flex w-fit items-center gap-2 rounded-full bg-accent-on-stage px-4 py-2 text-[15px] font-bold text-stage">
               <span className="font-mono text-[11px] font-normal opacity-70">
                 {String(i + 1).padStart(2, "0")}
               </span>

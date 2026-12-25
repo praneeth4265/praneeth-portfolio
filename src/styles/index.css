@@ -6,7 +6,7 @@
 /* Hallmark · waive 59 · the acts meet edge to edge, paper against the dark stage, and the change of ground is the break · a design file switches between edit and present mode with no margin between */
 /* Hallmark · dismissed 40 · the hero name and its I'M are set in white with mix-blend-difference, so they render as ink on the paper and as paper on the silhouette; the sampler reads the white before the blend */
 /* Hallmark · dismissed 44d · the element at -1px is the visually hidden h1, whose sr-only rule sets margin -1px; every visible hero line sits inside the capped container */
-/* Hallmark · waive 71 · each section head carries one mono label line set tight above it, the label is part of the head · the story's "for the recruiter in a hurry" names who the head is for */
+/* Hallmark · waive 71 · each section head carries one mono label line set tight above it, the label is part of the head · the story's "skimming? start here" names who the head is for */
 /* Hallmark · waive 80 · the story's dotted path is a labelled timeline: each stop carries its school, its dates and its grade · it is the flight-path timeline from the reference reels, not decoration */
 /* Hallmark · dismissed 58 · the process run lays its six scenes side by side off-screen; the count reads all of them, the browser shows one scene at a time, at most 76 words, measured at nine scroll points */
 /* Hallmark · dismissed F25 · the education stops render on a phone too, down a path at the left edge; they sit faded until the dot reaches them */
@@ -109,4 +109,43 @@ html.lenis body {
 }
 .text-grade {
   color: var(--grade);
+}
+
+/* Sections that play on the hero's canvas: the stage tokens read as paper and ink inside them, so
+   a component written for the dark stage lands on the canvas unchanged. The process lights and
+   steps are redrawn darker, since the stage values are tuned to glow on black and wash out on paper. */
+.canvas-act {
+  --color-stage: var(--color-paper);
+  --color-stage-2: var(--color-paper-2);
+  --color-on-stage: var(--color-ink);
+  --color-on-stage-muted: var(--color-muted);
+  --color-stage-rule: var(--color-guide);
+  --color-accent-on-stage: var(--color-accent);
+  --color-light-key: oklch(51% 0.23 277);
+  --color-light-practical: oklch(60% 0.15 62);
+  --color-step-1: oklch(47% 0.13 264);
+  --color-step-2: oklch(51% 0.23 277);
+  --color-step-3: oklch(50% 0.19 292);
+  --color-step-4: oklch(52% 0.15 56);
+  --color-step-5: oklch(52% 0.11 75);
+  --color-step-6: oklch(51% 0.23 277);
+  isolation: isolate;
+}
+
+/* A skill card without its panel yet: comic-print halftone, densest in the top corner. */
+.case-halftone {
+  position: relative;
+  isolation: isolate;
+}
+.case-halftone::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--color-accent) 34%, transparent) 1.3px,
+    transparent 1.8px
+  );
+  background-size: 9px 9px;
+  mask-image: radial-gradient(130% 110% at 100% 0%, var(--color-ink) 30%, transparent 95%);
 }

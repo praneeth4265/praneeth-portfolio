@@ -43,7 +43,6 @@ const PERIOD_ON_DIFFERENCE = '#A1AA0F';
 
 const FIRST_NAME = siteConfig.name.split(' ')[0].toUpperCase();
 const CURSOR_LABEL = FIRST_NAME[0] + FIRST_NAME.slice(1).toLowerCase();
-const SESSION_KEY = 'hero-intro-played';
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 const EASE_IN_OUT = [0.77, 0, 0.175, 1] as const;
@@ -128,7 +127,8 @@ export const SilhouetteHero: React.FC = () => {
   const [mode, setMode] = useState<Mode>(() => {
     if (typeof window === 'undefined') return 'settled';
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    return reduce || sessionStorage.getItem(SESSION_KEY) ? 'settled' : 'waiting';
+    // The intro plays on every load, refreshes included
+    return reduce ? 'settled' : 'waiting';
   });
   const playing = mode !== 'settled';
   const settled = mode === 'settled';
@@ -201,7 +201,6 @@ export const SilhouetteHero: React.FC = () => {
       controlsRef.current = controls;
       controls.then(() => {
         if (cancelled) return;
-        sessionStorage.setItem(SESSION_KEY, '1');
         setMode('settled');
       });
     });
@@ -215,7 +214,6 @@ export const SilhouetteHero: React.FC = () => {
   const skipIntro = () => {
     if (mode === 'intro') controlsRef.current?.complete();
     else if (mode === 'waiting') {
-      sessionStorage.setItem(SESSION_KEY, '1');
       setMode('settled');
     }
   };
