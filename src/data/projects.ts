@@ -32,13 +32,13 @@ export interface Project {
 export const projectsData: Project[] = [
   {
     id: "kifa-homes",
-    title: "Kifa Homes — Founder, E-commerce & Growth",
+    title: "Kifa Homes — Side project, a Shopify store build",
     slug: "kifa-homes-ecommerce-growth",
-    tagline: "Anyone can audit a D2C brand from the outside. I founded one and built it from the inside.",
+    tagline: "A one-off side project: build a whole D2C store, end to end, to test what I knew about persuasion.",
     category: "creative",
     thumbnailUrl: "/images/nykaa_store.png",
     coverUrl: "/images/nykaa_store.png",
-    summary: "Most marketers learn e-commerce from case studies about other people's stores. I learned it by launching my own. Kifa Homes is a D2C Shopify storefront I founded — every product page, bundle and offer is a live experiment in behavioural psychology, persuasive copy and AI-assisted engineering.",
+    summary: "Most marketers learn e-commerce from case studies about other people's stores. So, once, I built one myself. Kifa Homes was a side project: a D2C Shopify storefront where every product page, bundle and offer was a test of behavioural psychology, persuasive copy and AI-assisted engineering.",
     metrics: [
       { label: "Products Live", value: "27" },
       { label: "Smart Collections", value: "8" },
@@ -47,7 +47,7 @@ export const projectsData: Project[] = [
     techStack: ["Shopify", "Liquid", "Shopify Admin GraphQL", "Claude Code", "GA4", "GTM", "Meta Pixel"],
     challenge: "A new store starts with nothing — no brand recall, no reviews, no second chances. Every product page has to earn trust from a stranger. Every discount has to convert without bleeding margin. And every theme change has to ship without a development team behind it.",
     solution: "27 products organised into 8 smart collections and 4 native bundles, with promotional offers built margin-first. Behavioural psychology, mental models and persuasion frameworks applied to merchandising, copywriting and storefront design. AI-assisted development directed through Claude Code and the Shopify Admin GraphQL API — catalogue operations, metafield-driven product experiences and custom theme iterations, without waiting on a developer.",
-    outcome: "A live store at kifahome.store, grounded in product research, competitor analysis and unit-economics modelling, with SEO optimisation and a phased GA4, GTM and Meta measurement roadmap. The lesson: a storefront is a persuasion system — the design, the copy and the margins all have to argue the same case.",
+    outcome: "A finished store at kifahome.store, grounded in product research, competitor analysis and unit-economics modelling, with SEO optimisation and a phased GA4, GTM and Meta measurement roadmap. The lesson: a storefront is a persuasion system — the design, the copy and the margins all have to argue the same case.",
     liveUrl: "https://kifahome.store",
     featured: true,
     bentoSpan: "col-span-2 row-span-2"

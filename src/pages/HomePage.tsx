@@ -1,67 +1,26 @@
-import React, { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import React from 'react';
 import { SilhouetteHero } from '@/components/sections/hero/SilhouetteHero';
-import { AboutSection } from '@/components/sections/AboutSection';
-import { ProjectsSection } from '@/components/sections/ProjectsSection';
-import { SkillsSection } from '@/components/sections/SkillsSection';
-import { ExperienceSection } from '@/components/sections/ExperienceSection';
-import { TestimonialsSection } from '@/components/sections/TestimonialsSection';
-import { ContactSection } from '@/components/sections/ContactSection';
+import { WorkDrum } from '@/components/sections/work/WorkDrum';
+import { ProductScroll } from '@/components/sections/store/ProductScroll';
+import { HowIWork } from '@/components/sections/process/HowIWork';
+import { RecruiterFile } from '@/components/sections/story/RecruiterFile';
+import { SkillBand } from '@/components/sections/skills/SkillBand';
+import { CertWall } from '@/components/sections/certs/CertWall';
+import { Ending } from '@/components/sections/contact/Ending';
+import { FileNav } from '@/components/nav/FileNav';
 
-export const HomePage: React.FC = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    if (location.hash) {
-      const targetId = location.hash.substring(1);
-      
-      const scrollToElement = () => {
-        const element = document.getElementById(targetId);
-        if (element) {
-          // Wait briefly for full rendering calculations to settle
-          setTimeout(() => {
-            element.scrollIntoView({ behavior: 'smooth' });
-          }, 50);
-          return true;
-        }
-        return false;
-      };
-
-      // Try immediately; if not rendered, retry up to 10 times
-      if (!scrollToElement()) {
-        let attempts = 0;
-        const interval = setInterval(() => {
-          attempts++;
-          if (scrollToElement() || attempts > 10) {
-            clearInterval(interval);
-          }
-        }, 100);
-        return () => clearInterval(interval);
-      }
-    }
-  }, [location.hash]);
-  return (
-    <main className="w-full relative overflow-x-hidden">
-      {/* 1. Hero Section */}
+export const HomePage: React.FC = () => (
+  <>
+    <FileNav />
+    <main className="relative w-full">
       <SilhouetteHero />
-
-      {/* 2. About Section */}
-      <AboutSection />
-
-      {/* 3. Projects Section */}
-      <ProjectsSection />
-
-      {/* 4. Skills Section */}
-      <SkillsSection />
-
-      {/* 5. Experience Section */}
-      <ExperienceSection />
-
-      {/* 6. Testimonials Section */}
-      <TestimonialsSection />
-
-      {/* 7. Contact Section */}
-      <ContactSection />
+      <RecruiterFile />
+      <HowIWork />
+      <SkillBand />
+      <WorkDrum />
+      <CertWall />
+      <ProductScroll />
     </main>
-  );
-};
+    <Ending />
+  </>
+);

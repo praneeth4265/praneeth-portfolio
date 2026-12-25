@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/·';
+const GLYPHS = 'abcdefghijklmnopqrstuvwxyz0123456789/';
 
 /**
  * Decodes `text` from random glyphs, left to right, when `run` turns true.

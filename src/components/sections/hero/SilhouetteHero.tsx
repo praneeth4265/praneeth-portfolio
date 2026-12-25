@@ -16,6 +16,7 @@ import { SILHOUETTE_PATH, SILHOUETTE_VIEWBOX } from './silhouettePath';
 import { useScramble } from './useScramble';
 import { useCollaboratorCursor } from './useCollaboratorCursor';
 import type { CursorStop } from './useCollaboratorCursor';
+import { scrollToId } from '@/lib/smooth-scroll';
 import './silhouette-hero.css';
 
 /**
@@ -105,7 +106,7 @@ const Tag: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 );
 
 const Hud: React.FC<{ className: string; children: React.ReactNode }> = ({ className, children }) => (
-  <div className={`absolute z-30 font-mono text-[10px] sm:text-[11px] tracking-[0.08em] text-[#6B6880] ${className}`}>
+  <div className={`absolute z-30 font-mono text-[10px] sm:text-[11px] text-muted ${className}`}>
     {children}
   </div>
 );
@@ -220,8 +221,8 @@ export const SilhouetteHero: React.FC = () => {
   };
 
   // ── After landing ────────────────────────────────────────────────
-  const role = useScramble('DIGITAL MARKETER', settled && !reduceMotion, 650);
-  const role2 = useScramble('CS ENGINEER', settled && !reduceMotion, 650);
+  const role = useScramble('digital marketer', settled && !reduceMotion, 650);
+  const role2 = useScramble('cs engineer', settled && !reduceMotion, 650);
 
   const rel = (r: DOMRect) => {
     const root = scope.current!.getBoundingClientRect();
@@ -288,7 +289,7 @@ export const SilhouetteHero: React.FC = () => {
   const scrollTo = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    scrollToId(id);
   };
 
   return (
@@ -315,7 +316,7 @@ export const SilhouetteHero: React.FC = () => {
         <motion.div className="absolute inset-0 origin-[56%_40%]" style={{ scale: camScale }}>
           <div
             className="absolute inset-0"
-            style={{ background: 'linear-gradient(180deg, #F7F7FA 0%, #EDEDF2 58%, #FAFAFF 100%)' }}
+            style={{ background: 'linear-gradient(180deg, var(--color-paper) 0%, var(--color-paper-2) 58%, var(--color-paper-3) 100%)' }}
           />
 
           {/* Figure: pen trace → silhouette */}
@@ -340,7 +341,7 @@ export const SilhouetteHero: React.FC = () => {
                       <span className="mt-3.5 hidden sm:inline"><Tag>{CURSOR_LABEL}</Tag></span>
                     </div>
                   </div>
-                  <span className="absolute left-[6%] top-[3%] rounded border border-[#DDE0F0] bg-white/80 px-1.5 py-0.5 font-mono text-[10px] text-[#6B6880]">
+                  <span className="absolute left-[6%] top-[3%] rounded border border-hairline bg-white/80 px-1.5 py-0.5 font-mono text-[10px] text-muted">
                     Vector · praneeth.svg
                   </span>
                 </div>
@@ -406,27 +407,27 @@ export const SilhouetteHero: React.FC = () => {
       {/* Figma-style guides (outside the camera, so they hold still while it moves) */}
       <div className="sh-guides pointer-events-none absolute inset-0" aria-hidden="true">
         {['top-[34%]', 'top-[63%]'].map((pos) => (
-          <div key={pos} className={`sh-guide-h absolute left-0 right-0 ${pos} border-t border-dashed border-[#C9C9D6] origin-left`} />
+          <div key={pos} className={`sh-guide-h absolute left-0 right-0 ${pos} border-t border-dashed border-guide origin-left`} />
         ))}
         {['left-[8%]', 'right-[8%]'].map((pos) => (
-          <div key={pos} className={`sh-guide-v absolute top-0 bottom-0 ${pos} border-l border-dashed border-[#C9C9D6] origin-top`} />
+          <div key={pos} className={`sh-guide-v absolute top-0 bottom-0 ${pos} border-l border-dashed border-guide origin-top`} />
         ))}
       </div>
 
       {/* HUD corners */}
-      <Hud className="hidden md:block top-7 left-8">
-        <span className="font-bold text-[#09090F]">{siteConfig.name.toUpperCase()}</span>
-        <span style={{ color: INDIGO }}>●</span>
+      <Hud className="hidden md:block top-7 left-[max(2rem,calc((100%_-_var(--container))/2_+_2rem))]">
+        <span className="font-bold text-ink">{siteConfig.name.toLowerCase()}</span>
+        <span style={{ color: INDIGO }}>.</span>
       </Hud>
-      <Hud className="hidden xl:block top-7 right-8 text-right">GROWTH × CODE</Hud>
-      <Hud className="bottom-6 left-5 sm:left-8">HYD {clock} IST</Hud>
-      <Hud className="bottom-6 right-5 sm:right-8">PORTFOLIO &apos;26</Hud>
+      <Hud className="hidden xl:block top-7 right-[max(2rem,calc((100%_-_var(--container))/2_+_2rem))] text-right">growth × code</Hud>
+      <Hud className="bottom-6 left-5 sm:left-[max(2rem,calc((100%_-_var(--container))/2_+_2rem))]">hyderabad {clock}</Hud>
+      <Hud className="bottom-6 right-5 sm:right-[max(2rem,calc((100%_-_var(--container))/2_+_2rem))]">portfolio &apos;26</Hud>
 
       {/* ── Intro: HELLO. ─────────────────────────────── */}
       {playing && (
         <div className="sh-hello absolute inset-0 z-20 flex items-center justify-center" aria-hidden="true">
           <div className="sh-hello-cam relative">
-            <div className="sh-select absolute -inset-x-5 -inset-y-3 border bg-[#4F46E5]/[0.06]" style={{ borderColor: INDIGO }}>
+            <div className="sh-select absolute -inset-x-5 -inset-y-3 border bg-accent/[0.06]" style={{ borderColor: INDIGO }}>
               <span className="sh-select-dims absolute -bottom-6 left-1/2 -translate-x-1/2 rounded px-1.5 py-0.5 font-mono text-[10px] text-white" style={{ backgroundColor: INDIGO }}>
                 Hug × Hug
               </span>
@@ -447,23 +448,23 @@ export const SilhouetteHero: React.FC = () => {
         </div>
       )}
 
-      <h1 className="sr-only">{siteConfig.name} — Digital Marketer and Computer Science Engineer</h1>
+      <h1 className="sr-only">{siteConfig.name}, digital marketer and computer science engineer</h1>
 
       {/* ── Role + CTA ─────────────────────────────────── */}
       <motion.div
-        className="absolute inset-x-5 sm:inset-x-8 bottom-14 sm:bottom-16 z-30 flex flex-col md:flex-row md:items-end md:justify-between gap-6"
+        className="absolute inset-x-0 bottom-14 z-30 mx-auto flex w-full max-w-[var(--container)] flex-col gap-6 px-5 sm:bottom-16 sm:px-8 md:flex-row md:items-end md:justify-between"
         style={{ opacity: fadeOut }}
       >
         <div className="max-w-[19rem] sm:max-w-[21rem]">
-          <p className="sh-meta sh-fade text-[15px] sm:text-base leading-relaxed text-[#2D2B4A]">
-            Digital marketer with a computer science degree. I run the ads, build the pages and wire up the tracking that proves they worked.
+          <p className="sh-meta sh-fade text-[15px] sm:text-base leading-relaxed text-body">
+            Marketer by trade, engineer by degree. I run the ads, build the pages and wire the tracking that proves they worked. Yes, all three.
           </p>
           <div className="sh-meta sh-fade mt-5 flex items-center gap-3">
             <a
               ref={ctaRef}
-              href="#projects"
-              onClick={scrollTo('projects')}
-              className="sh-btn group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white"
+              href="#work"
+              onClick={scrollTo('work')}
+              className="sh-btn group inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-white"
               style={{ backgroundColor: INK }}
             >
               See the work
@@ -472,20 +473,20 @@ export const SilhouetteHero: React.FC = () => {
             <a
               href="#contact"
               onClick={scrollTo('contact')}
-              className="sh-btn rounded-full px-5 py-2.5 text-sm font-semibold text-[#09090F] ring-1 ring-[#C9C9D6] hover:ring-[#09090F]"
+              className="sh-btn rounded-full px-5 py-3 text-sm font-semibold text-ink ring-1 ring-guide hover:ring-ink"
             >
               Get in touch
             </a>
           </div>
         </div>
-        <div className="sh-meta sh-fade hidden md:block text-right font-mono text-[11px] leading-6 tracking-[0.08em] text-[#6B6880]">
-          <div className="text-[#09090F] font-bold">
+        <div className="sh-meta sh-fade hidden md:block text-right font-mono text-[11px] leading-6 text-muted">
+          <div className="text-ink font-bold">
             {role}
             <span style={{ color: INDIGO }}> / </span>
             {role2}
           </div>
-          <div>PGP · DIGITAL NEST</div>
-          <div>FOUNDER · KIFA HOMES</div>
+          <div>pgp, digital nest</div>
+          <div>b.e., cbit</div>
         </div>
       </motion.div>
 
@@ -496,8 +497,8 @@ export const SilhouetteHero: React.FC = () => {
           style={{ opacity: fadeOut }}
           aria-hidden="true"
         >
-          <span className="font-mono text-[10px] tracking-[0.12em] text-[#6B6880]">SCROLL</span>
-          <span className="relative h-8 w-px overflow-hidden bg-[#C9C9D6]">
+          <span className="font-mono text-[10px] text-muted">scroll</span>
+          <span className="relative h-8 w-px overflow-hidden bg-guide">
             <span className="sh-scroll-dot absolute left-1/2 top-0 h-1.5 w-1.5 -translate-x-1/2 rounded-full" style={{ backgroundColor: INDIGO }} />
           </span>
         </motion.div>
@@ -520,9 +521,9 @@ export const SilhouetteHero: React.FC = () => {
             e.stopPropagation();
             skipIntro();
           }}
-          className="absolute bottom-6 left-1/2 z-40 -translate-x-1/2 font-mono text-[10px] tracking-[0.12em] text-[#6B6880] hover:text-[#09090F]"
+          className="absolute bottom-6 left-1/2 z-40 -translate-x-1/2 font-mono text-[10px] text-muted hover:text-ink"
         >
-          SKIP INTRO
+          skip intro
         </button>
       )}
     </section>

@@ -11,13 +11,13 @@ export interface ExperienceItem {
 export const experienceData: ExperienceItem[] = [
   {
     id: "exp-kifa",
-    role: "Founder — E-commerce & Growth",
+    role: "Side project — Shopify store build",
     company: "Kifa Homes (kifahome.store)",
-    period: "Ongoing",
+    period: "One-time project",
     location: "Hyderabad, India",
-    description: "My own D2C store, built and run end to end. Every merchandising call, every line of copy and every theme change is mine to make — and mine to measure.",
+    description: "A one-off side project: one whole D2C store, built end to end, to put the persuasion theory to a real test.",
     achievements: [
-      "Founded and launched a Shopify storefront with 27 products, 8 smart collections, 4 native product bundles and margin-conscious offers.",
+      "Built and launched a Shopify storefront with 27 products, 8 smart collections, 4 native product bundles and margin-conscious offers.",
       "Applied behavioural psychology, mental models and persuasion frameworks to merchandising, copy and storefront design.",
       "Directed AI-assisted development with Claude Code and the Shopify Admin GraphQL API for catalogue operations, metafield-driven product pages and custom theme iterations.",
       "Laid growth foundations: product research, competitor analysis, unit-economics modelling, SEO and a phased GA4, GTM and Meta measurement roadmap."

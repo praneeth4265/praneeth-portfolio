@@ -1,0 +1,53 @@
+/* Tokens: every colour and face used outside the approved hero goes through these.
+   Declared in Tailwind's theme block, so each one is also a :root variable and a utility
+   (bg-stage, text-on-stage-muted, font-mono, …). */
+@theme {
+  /* Edit mode: the design canvas */
+  --color-paper: oklch(97.6% 0.004 286);
+  --color-ink: oklch(14.5% 0.012 286);
+  --color-body: oklch(32% 0.04 286);
+  --color-muted: oklch(52% 0.03 290);
+  --color-rule: oklch(90% 0.012 280);
+  --color-guide: oklch(84% 0.015 286);
+  --color-hairline: oklch(91% 0.02 275);
+  --color-paper-2: oklch(94.6% 0.006 286);
+  --color-paper-3: oklch(98.7% 0.006 290);
+  --color-accent: oklch(51% 0.23 277);
+  --color-accent-ink: oklch(98.5% 0.003 286);
+
+  /* Present mode: the dark stage the work plays on */
+  --color-stage: oklch(14.5% 0.012 286);
+  --color-stage-2: oklch(19% 0.016 286);
+  --color-on-stage: oklch(95.5% 0.006 286);
+  --color-on-stage-muted: oklch(70% 0.02 286);
+  --color-stage-rule: oklch(30% 0.02 286);
+  --color-accent-on-stage: oklch(70% 0.16 277);
+
+
+  --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Consolas, monospace;
+  /* the outlier face: mono, for canvas coordinates, frame counters and comment numbers */
+  --font-outlier: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Consolas, monospace;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+:root {
+  /* Clay: the avatar that peeks over the footer, in plasticine tones. */
+  --color-clay-skin: oklch(63% 0.085 52);
+  --color-clay-iris: oklch(32% 0.05 50);
+  --color-clay-shirt: oklch(36% 0.045 40);
+  --color-clay-teeth: oklch(97% 0.008 90);
+  --color-clay-hair: oklch(27% 0.03 42);
+  --color-clay-ink: oklch(19% 0.02 30);
+  --color-clay-mouth: oklch(44% 0.12 22);
+  --color-clay-white: oklch(96% 0.012 85);
+  --color-clay-cheek: oklch(66% 0.11 30);
+  /* The work grade: one indigo light for every project. The bright one rings the frame and marks
+     the accent; the deep one is the stage floor. */
+  --color-grade-work: oklch(70% 0.16 277);
+  --color-grade-work-deep: oklch(16.5% 0.035 277);
+  --container: 88rem;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+}

@@ -36,7 +36,7 @@ export const siteConfig: SiteConfig = {
   socials: [
     {
       name: "LinkedIn",
-      url: "https://www.linkedin.com/in/praneeth-chintala-70a6053b5",
+      url: "https://www.linkedin.com/in/praneeth-chintala/",
       icon: "Linkedin"
     },
     {
